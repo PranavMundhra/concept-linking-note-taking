@@ -1,0 +1,17 @@
+Django==6.0.1
+djangorestframework==3.16.1
+
+# PostgreSQL adapter
+psycopg[binary]   # installs psycopg 3 + binary
+
+python-dotenv
+
+django-cors-headers==4.9.0
+django-filter
+
+celery==5.5.*
+redis     # latest python redis client
+
+spacy
+sentence-transformers
+
