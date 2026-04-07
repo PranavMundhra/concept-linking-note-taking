@@ -1,3 +1,31 @@
-asgiref==3.11.0
-Django==6.0.1
-sqlparse==0.5.5
+# ================================================================
+# BACKEND REQUIREMENTS
+# Python dependencies for Django REST API
+# Author: Pranav (Backend Engineer) - Anushka provides template
+# Sprint: 1
+# ================================================================
+
+# Core Framework
+Django==4.2.7
+djangorestframework==3.14.0
+
+# Database Drivers
+psycopg2-binary==2.9.9
+neo4j==5.14.1
+
+# Authentication
+PyJWT==2.8.0
+
+# Environment Variables
+python-dotenv==1.0.0
+
+# CORS Headers (for frontend)
+django-cors-headers==4.3.1
+
+# Development Tools
+django-extensions==3.2.3
+
+# ================================================================
+# NOTE TO PRANAV:
+# Add any additional packages you need for your Django implementation
+# ================================================================
