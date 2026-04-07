@@ -16,7 +16,7 @@ Stores user authentication information.
 | created_at | TIMESTAMP | DEFAULT NOW() | Account creation time |
 
 ### notes
-Stores note metadata. **Title is stored in Neo4j!**
+Stores note metadata.
 
 | Column | Type | Constraints | Description |
 |--------|------|-------------|-------------|
