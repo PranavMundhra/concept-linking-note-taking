@@ -14,7 +14,7 @@ jobs:
       
       - name: Start PostgreSQL
         run: |
-          docker-compose up -d db
+          docker compose up -d db
           sleep 15
           
       - name: Test Database
