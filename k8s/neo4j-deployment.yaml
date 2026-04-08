@@ -1,0 +1,84 @@
+# ================================================================
+# NEO4J DEPLOYMENT
+# Manages Neo4j pod
+# ================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: neo4j
+  namespace: note-app
+  labels:
+    app: neo4j
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: neo4j
+  template:
+    metadata:
+      labels:
+        app: neo4j
+    spec:
+      containers:
+      - name: neo4j
+        image: neo4j:5.14
+        ports:
+        - containerPort: 7474
+          name: http
+        - containerPort: 7687
+          name: bolt
+        env:
+        - name: NEO4J_AUTH
+          value: neo4j/password
+        - name: NEO4J_PLUGINS
+          value: '["apoc"]'
+        volumeMounts:
+        - name: neo4j-storage
+          mountPath: /data
+      volumes:
+      - name: neo4j-storage
+        persistentVolumeClaim:
+          claimName: neo4j-pvc
+
+---
+# ================================================================
+# NEO4J SERVICE
+# Exposes Neo4j to other pods and externally
+# ================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: neo4j-service
+  namespace: note-app
+spec:
+  selector:
+    app: neo4j
+  ports:
+  - name: http
+    protocol: TCP
+    port: 7474
+    targetPort: 7474
+    nodePort: 30474  # External access
+  - name: bolt
+    protocol: TCP
+    port: 7687
+    targetPort: 7687
+  type: NodePort
+
+---
+# ================================================================
+# NEO4J PERSISTENT VOLUME CLAIM
+# Requests storage for Neo4j data
+# ================================================================
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: neo4j-pvc
+  namespace: note-app
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 5Gi
+  storageClassName: hostpath

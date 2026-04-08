@@ -1,0 +1,62 @@
+# ================================================================
+# BACKEND DEPLOYMENT
+# Manages Django API pods
+# ================================================================
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: backend
+  namespace: note-app
+  labels:
+    app: backend
+spec:
+  replicas: 2  # Run 2 instances for high availability
+  selector:
+    matchLabels:
+      app: backend
+  template:
+    metadata:
+      labels:
+        app: backend
+    spec:
+      containers:
+      - name: backend
+        image: noteapp-backend:latest
+        imagePullPolicy: Never  # Use local image
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DATABASE_URL
+          value: postgresql://noteuser:notepass@postgres-service:5432/notedb
+        - name: NEO4J_URI
+          value: bolt://neo4j-service:7687
+        - name: NEO4J_USER
+          value: neo4j
+        - name: NEO4J_PASSWORD
+          value: password
+        - name: SECRET_KEY
+          value: your-secret-key-change-in-production
+        - name: DEBUG
+          value: "True"
+        - name: ALLOWED_HOSTS
+          value: "*"
+
+---
+# ================================================================
+# BACKEND SERVICE
+# Exposes Backend API
+# ================================================================
+apiVersion: v1
+kind: Service
+metadata:
+  name: backend-service
+  namespace: note-app
+spec:
+  selector:
+    app: backend
+  ports:
+  - protocol: TCP
+    port: 8000
+    targetPort: 8000
+    nodePort: 30800  # External access
+  type: NodePort

@@ -1,0 +1,11 @@
+# ================================================================
+# NAMESPACE
+# Isolates the note-app resources
+# ================================================================
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: note-app
+  labels:
+    name: note-app
+    environment: development
