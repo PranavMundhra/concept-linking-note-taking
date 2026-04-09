@@ -33,10 +33,19 @@ const DEMO_USERS = [
 ];
 
 // ── Rich seed notes ──────────────────────────────────────────
-const MK = (uid, title, content, subject, tags, color, pinned, daysAgo) => ({
-  id: uid(), userId: uid, title, content, subject, tags, color,
-  pinned: !!pinned, created: dAgo(daysAgo||0), updated: dAgo(Math.max(0,(daysAgo||0)-0.3)),
-  wordCount: wordCount(content), charCount: content.length
+const MK = (userId, title, content, subject, tags, color, pinned, daysAgo) => ({
+  id: uid(),
+  userId,
+  title,
+  content,
+  subject,
+  tags,
+  color,
+  pinned: !!pinned,
+  created: dAgo(daysAgo||0),
+  updated: dAgo(Math.max(0,(daysAgo||0)-0.3)),
+  wordCount: wordCount(content),
+  charCount: content.length
 });
 
 const SEED_NOTES = (userId) => [
