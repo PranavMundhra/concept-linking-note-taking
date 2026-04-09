@@ -98,22 +98,21 @@ services:
   # User interface
   # ==============================================================
   frontend:
-    build:
-      context: ./frontend
-      dockerfile: Dockerfile
-    container_name: noteapp_frontend
-    environment:
-      REACT_APP_API_URL: http://localhost:8000
-    ports:
-      - "3000:3000"
-    depends_on:
-      - backend
-    volumes:
-      # Mount frontend code for development
-      - ./frontend:/app
-      - /app/node_modules
-    networks:
-      - noteapp-network
+  build:
+    context: .
+    dockerfile: ./frontend/Dockerfile
+  container_name: noteapp_frontend
+  environment:
+    REACT_APP_API_URL: http://localhost:8000
+  ports:
+    - "3000:3000"
+  depends_on:
+    - backend
+  volumes:
+    - ./:/app
+    - /app/node_modules
+  networks:
+    - noteapp-network
 
 # ==============================================================
 # VOLUMES
