@@ -344,12 +344,13 @@ kubectl logs -n note-app <pod-name>
 - [x] Infrastructure test script
 - [x] Documentation
 
-### Sprint 1 — Waiting on Team ⏳
 
-- [ ] Django backend code (Pranav)
-- [ ] React frontend code (Abhishek)
-- [ ] Full integration testing (all team)
-- [ ] Kubernetes full deployment (after above)
+### Sprint 2 - Backend and Frontend Integration
+
+- [x] Django backend code (Pranav)
+- [x] React frontend code (Abhishek)
+- [x] Full integration testing (all team)
+- [x] Kubernetes full deployment (after above)
 
 ---
 
