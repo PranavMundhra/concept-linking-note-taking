@@ -19,37 +19,37 @@ jobs:
           
       - name: Test Database
         run: |
-          docker-compose exec -T db psql -U noteuser -d notedb -c "SELECT COUNT(*) FROM users;"
+          docker compose exec -T db psql -U noteuser -d notedb -c "SELECT COUNT(*) FROM users;"
           
       - name: Test Triggers
         run: |
-          docker-compose exec -T db psql -U noteuser -d notedb -c "
+          docker compose exec -T db psql -U noteuser -d notedb -c "
           INSERT INTO notes (user_id) VALUES ((SELECT user_id FROM users LIMIT 1));
           SELECT COUNT(*) FROM note_revisions;
           "
           
       - name: Cleanup
-        run: docker-compose down -v
+        run: docker compose down -v
 
   test-integration:
     runs-on: ubuntu-latest
     needs: test-database
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v4
       
       - name: Start All Services
         run: |
-          docker-compose up -d
+          docker compose up -d
           sleep 30
           
       - name: Check Services
-        run: docker-compose ps
+        run: docker compose ps
         
       - name: Test PostgreSQL
-        run: docker-compose exec -T db psql -U noteuser -d notedb -c "\dt"
+        run: docker compose exec -T db psql -U noteuser -d notedb -c "\dt"
         
       - name: Test Neo4j
         run: curl -f http://localhost:7474 || true
         
       - name: Cleanup
-        run: docker-compose down -v
+        run: docker compose down -v
