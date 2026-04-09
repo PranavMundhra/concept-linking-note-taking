@@ -95,8 +95,8 @@ services:
   # ==============================================================
   frontend:
     build:
-      context: .
-      dockerfile: ./frontend/Dockerfile
+      context: ./frontend
+      dockerfile: Dockerfile
     container_name: noteapp_frontend
     environment:
       REACT_APP_API_URL: http://localhost:8000
@@ -105,7 +105,7 @@ services:
     depends_on:
       - backend
     volumes:
-      - ./:/app
+      - ./frontend:/app
       - /app/node_modules
     networks:
       - noteapp-network
